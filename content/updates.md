@@ -3,8 +3,19 @@ title: Updates
 nav: Updates
 order: 8
 summary: What changed and when, newest first.
-updated: 2026-11-26
+updated: 2026-12-02
 ---
+
+## 2 Dec 2026 · Version 8, the probe measures the arm itself
+
+Version 8 changes how the machine learns the shape of the arm and fixes a list of details found in a last review before the build, with the estimated cost unchanged at about $1,390. Every page, the 3D model and the downloads now show version 8.
+
+- The probe now touches the skin very lightly every 20 mm, and the heights of those touches give it the height and slope to hold along the arm. Tilt across the arm is corrected from the ultrasound image itself, by keeping the skin layer equally bright on both sides.
+- Gel goes onto the probe face before the touches, so nobody handles the arm once it has been measured.
+- The tracking markers on the probe head now face upward on two opposite corners, because the overhead webcam saw the old front marker almost edge-on.
+- The distance sensors are drawn at their real size on shelves under the holder, and their job is now only to find the skin and the arm's edges.
+- The head sensor board is a larger one with pins to spare, the hand grip slides to suit different arms, and the probe cable is clipped above the load cell so its drag is not mistaken for contact.
+- On safety, the Teensy can now cut motor power by itself through a stop switch on the relay, the supply terminals are covered and the frame is earthed, and servo torque and motor current are turned down so nothing can push hard sideways on the arm.
 
 ## 26 Nov 2026 · Design version 7 after the team review
 

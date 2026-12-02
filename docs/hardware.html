@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware Brief · UltraVena</title>
-<meta name="description" content="The design as it stands in CAD version 7, why it is built this way, and how the two probe versions differ.">
+<meta name="description" content="The design as it stands in CAD version 8, why it is built this way, and how the two probe versions differ.">
 <meta property="og:title" content="Hardware Brief · UltraVena">
-<meta property="og:description" content="The design as it stands in CAD version 7, why it is built this way, and how the two probe versions differ.">
+<meta property="og:description" content="The design as it stands in CAD version 8, why it is built this way, and how the two probe versions differ.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/cad-iso.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -28,13 +28,13 @@
 <article class="prose">
 <header class="doc-head">
 <h1>Hardware Brief</h1>
-<p class="lede">The design as it stands in CAD version 7, why it is built this way, and how the two probe versions differ.</p>
-<p class="meta">Updated 26 Nov 2026 · <a href="assets/files/ultravena-hardware-brief.pdf">Download as PDF</a></p>
+<p class="lede">The design as it stands in CAD version 8, why it is built this way, and how the two probe versions differ.</p>
+<p class="meta">Updated 2 Dec 2026 · <a href="assets/files/ultravena-hardware-brief.pdf">Download as PDF</a></p>
 </header>
-<p>UltraVena is a tabletop enclosure that scans a forearm with a motorised ultrasound probe and stamps an ink dot where a dialysis needle should go. This brief describes the hardware as it stands in CAD model version 7 (the redesign that followed the team's design review), why it is built this way, and how the Butterfly iQ3 and GE Vscan Extend versions differ.</p>
+<p>UltraVena is a tabletop enclosure that scans a forearm with a motorised ultrasound probe and stamps an ink dot where a dialysis needle should go. This brief describes the hardware as it stands in CAD model version 8 (the redesign that followed the team's design review, plus touch mapping of the arm and the fixes from a last review before the build), why it is built this way, and how the Butterfly iQ3 and GE Vscan Extend versions differ.</p>
 <h2 id="the-machine-in-one-view">The machine in one view</h2>
 <figure class="diagram"><img loading="lazy" alt="Side view of the rig, Butterfly version, probe raised" class="diagram" src="assets/img/side-view.png"><figcaption>Side view of the rig, Butterfly version, probe raised</figcaption></figure>
-<p>The user sits at the open front, slides a forearm under the slanted panel onto a padded rest and takes hold of a grip at the far end. Overhead, a bridge rides front to back on two side rails, a carriage runs across it, and a vertical slide hangs from the carriage, which together give the probe its three straight-line motions. At the bottom of that slide a three-servo gimbal tilts and spins the probe. Two ordinary webcams watch the arm, one from above and one from the side, an iPad in a slot on the slanted panel is the screen, and every board and power part hangs on the outside of the back wall so that nothing inside is in the way of the gantry.</p>
+<p>The user sits at the open front, slides a forearm under the slanted panel onto a padded rest and takes hold of a sliding grip at the far end. Overhead, a bridge rides front to back on two side rails, a carriage runs across it, and a vertical slide hangs from the carriage, which together give the probe its three straight-line motions. At the bottom of that slide a three-servo gimbal tilts and spins the probe. Two ordinary webcams watch the arm, one from above and one from the side, an iPad in a slot on the slanted panel is the screen, and every board and power part hangs on the outside of the back wall so that nothing inside is in the way of the gantry.</p>
 <h2 id="size-and-reach">Size and reach</h2>
 <p>The enclosure is 516 mm wide, 558 mm deep and 590 mm tall, small enough for a clinic table. The six axes and their travel, as checked in a 579-pose sweep of the CAD model with no collisions, are below.</p>
 <div class="table-wrap"><table>
@@ -89,37 +89,73 @@
 <h2 id="the-gantry">The gantry</h2>
 <p>The gantry is a 3D printer rebuilt as a bridge. A Creality Ender-3 V3 SE is taken apart for its motors, belts, pulleys, lead screw, controller board and 24 V supply, and those parts are remounted on a frame of 20 mm aluminium extrusion.</p>
 <ul>
-<li><strong>Y axis.</strong> Two side rails run front to back, 185 mm either side of centre and 400 mm above the base. The bridge spans them and is pulled by a belt on each side, each with its own motor, so the bridge cannot skew. The donor printer only supplies three usable motors (its fourth is a short geared extruder motor), so one matching motor is bought separately.</li>
-<li><strong>X axis.</strong> A carriage rolls along the bridge on wheels, pulled by a single belt.</li>
-<li><strong>Z axis.</strong> A linear rail (MGN12 with two long carriages) is bolted upright to the carriage, and a lead screw from the Z motor raises and lowers a slide plate on it. The rail matters because the probe hangs 116 mm in front of the slide, and that overhang would twist a simpler sliding block.</li>
-<li><strong>Homing.</strong> Each axis has a roller-lever switch that gives it a known zero at power-on.</li>
-<li><strong>Cabling.</strong> The moving wires travel in a cable chain from the back wall to the bridge, then arch across to the carriage and down the slide.</li>
+<li>
+<p><strong>Y axis.</strong> Two side rails run front to back, 185 mm either side of centre and 400 mm above the base. The bridge spans them and is pulled by a belt on each side, each with its own motor, so the bridge cannot skew. The donor printer only supplies three usable motors (its fourth is a short geared extruder motor), so one matching motor is bought separately.</p>
+</li>
+<li>
+<p><strong>X axis.</strong> A carriage rolls along the bridge on wheels, pulled by a single belt.</p>
+</li>
+<li>
+<p><strong>Z axis.</strong> A linear rail (MGN12 with two long carriages) is bolted upright to the carriage, and a lead screw from the Z motor raises and lowers a slide plate on it. The rail matters because the probe hangs 116 mm in front of the slide, and that overhang would twist a simpler sliding block.</p>
+</li>
+<li>
+<p><strong>Homing.</strong> Each axis has a roller-lever switch that gives it a known zero at power-on.</p>
+</li>
+<li>
+<p><strong>Cabling.</strong> The moving wires travel in a cable chain from the back wall to the bridge, then arch across to the carriage and down the slide.</p>
+</li>
 </ul>
 <h2 id="the-probe-head">The probe head</h2>
 <p>The head is everything that hangs from the Z slide. From top to bottom it is built in this order, and each layer exists for one reason.</p>
 <ol>
-<li><strong>Reach bracket.</strong> Carries the head 116 mm forward of the Z rail, so the yoke can spin a full 90° each way without hitting the rail or the carriage.</li>
-<li><strong>Floating mount.</strong> Two 6 mm guide rods with bushings and stop collars. The head hangs on these under its own weight and can lift freely by 15 mm, so the hardest it can ever press on an arm is that weight (about 7 N by estimate). A switch trips as soon as it starts to lift.</li>
-<li><strong>Load cell and head sensor board.</strong> A 5 kg bar that carries everything below it and measures the contact force, with its amplifier mounted right beside it on the slide plate so the weak signal travels only a few centimetres. A small microcontroller board next to the amplifier collects every sensor on the head and sends the readings down one serial lead.</li>
-<li><strong>Yaw servo and yoke.</strong> The first servo points straight down and spins a printed U-shaped yoke.</li>
-<li><strong>Pitch servo and ring.</strong> The second servo sits on one arm of the yoke and tilts a printed ring held between the yoke's arms.</li>
-<li><strong>Roll servo and probe holder.</strong> The third servo sits on the back of the ring and tilts the holder that clamps the probe.</li>
-<li><strong>On the holder.</strong> A tilt sensor that reads true pitch and roll from gravity, four small distance sensors on tabs around the probe face that measure how far the skin is on each side, a printed tracking marker on the front that the webcams can find, and the marker pen with its lift servo on one side.</li>
+<li>
+<p><strong>Reach bracket.</strong> Carries the head 116 mm forward of the Z rail, so the yoke can spin a full 90° each way without hitting the rail or the carriage.</p>
+</li>
+<li>
+<p><strong>Floating mount.</strong> Two 6 mm guide rods with bushings and stop collars. The head hangs on these under its own weight and can lift freely by 15 mm, so the hardest it can ever press on an arm is that weight (about 7 N by estimate). A switch trips as soon as it starts to lift.</p>
+</li>
+<li>
+<p><strong>Load cell and head sensor board.</strong> A 5 kg bar that carries everything below it and measures the contact force, with its amplifier mounted right beside it on the slide plate so the weak signal travels only a few centimetres. A small microcontroller board next to the amplifier collects every sensor on the head and sends the readings down one serial lead. The probe's cable is clipped to the slide just beside it, above the load cell, so the cable's drag is never read as contact force.</p>
+</li>
+<li>
+<p><strong>Yaw servo and yoke.</strong> The first servo points straight down and spins a printed U-shaped yoke.</p>
+</li>
+<li>
+<p><strong>Pitch servo and ring.</strong> The second servo sits on one arm of the yoke and tilts a printed ring held between the yoke's arms.</p>
+</li>
+<li>
+<p><strong>Roll servo and probe holder.</strong> The third servo sits on the back of the ring and tilts the holder that clamps the probe.</p>
+</li>
+<li>
+<p><strong>On the holder.</strong> A tilt sensor that reads true pitch and roll from gravity, four small distance sensors on shelves at the front and back corners that find the skin and the arm's edges as the probe comes down, printed tracking markers that face upward on two opposite corners (with a third on the front) so the overhead webcam can always read one, and the marker pen with its lift servo on one side.</p>
+</li>
 </ol>
 <p>All three servos are Waveshare ST3215 units, which report their true angle back over a shared cable. Each joint also carries a light spring that keeps it pressed against one side of its gear slack, so whatever play the servos turn out to have does not show up as wobble at the probe face. The printed parts (yaw mount, yoke, ring, holder, cradles) are specific to the probe, so each version has its own set.</p>
 <p><strong>The marker.</strong> An ink pen slides in a printed guide on the side of the probe holder, and a micro servo (the kind found in small model aircraft) lifts and lowers it through about 15 mm. At rest the tip sits 8 mm above the probe face, so it never touches the skin during a scan. To mark, the probe lifts, the gantry shifts sideways by the fixed distance between the probe centre and the tip, the head comes back down until the tip is just clear of the skin, and the servo dips the pen. Nothing pierces the skin.</p>
 <h2 id="the-enclosure">The enclosure</h2>
 <p>The frame is 20 mm aluminium extrusion on a 12 mm base plate, with 3 mm panels on the back and both sides. The top is left open so the gantry is easy to see and reach during development.</p>
 <ul>
-<li><strong>Arm opening.</strong> The front is open to a height of 200 mm across the full width, which is where the forearm goes in.</li>
-<li><strong>Slanted front panel.</strong> Above the opening, a steep panel runs from the front edge up and back to the top rail 110 mm further in. It carries a printed slot that the team's iPad mini drops into from the top, the emergency stop on the right, and on the Butterfly version a hole beside the slot for the probe's cable. The iPad lifts straight out again for charging. The steep slope keeps the panel out of the gantry's way while still facing the user.</li>
-<li><strong>Arm rest.</strong> A padded rest on the base with six thin pressure pads under the padding, laid out as two columns of three so they can tell a roll from a slide. A shallow cradle steadies the forearm and a grip at the far end gives the hand something to hold, which does more to keep an arm still than any sensor.</li>
-<li><strong>Lighting.</strong> White LED strips under the top rails, on the back, both sides and the front, so the webcams always see an evenly lit arm and clear markers.</li>
-<li><strong>Electronics bay.</strong> On the outside of the back wall, from top to bottom, sit the 24 V supply and mains inlet, the fuse block with the power relay and three converters, the USB hub, Teensy and servo adapter, and a shelf with the Jetson and the motion controller. Cables pass through a single grommeted opening in the back wall.</li>
-<li><strong>Cable holes.</strong> One in the back wall for everything electrical, and one more for the probe cable, whose position depends on the version.</li>
+<li>
+<p><strong>Arm opening.</strong> The front is open to a height of 200 mm across the full width, which is where the forearm goes in.</p>
+</li>
+<li>
+<p><strong>Slanted front panel.</strong> Above the opening, a steep panel runs from the front edge up and back to the top rail 110 mm further in. It carries a printed slot that the team's iPad mini drops into from the top, the emergency stop on the right, and on the Butterfly version a hole beside the slot for the probe's cable. The iPad lifts straight out again for charging. The steep slope keeps the panel out of the gantry's way while still facing the user.</p>
+</li>
+<li>
+<p><strong>Arm rest.</strong> A padded rest on the base with six thin pressure pads under the padding, laid out as two columns of three so they can tell a roll from a slide. A shallow cradle steadies the forearm and a grip at the far end gives the hand something to hold, which does more to keep an arm still than any sensor. The grip slides 90 mm on two slotted rails to suit different arm lengths.</p>
+</li>
+<li>
+<p><strong>Lighting.</strong> White LED strips under the top rails, on the back, both sides and the front, so the webcams always see an evenly lit arm and clear markers.</p>
+</li>
+<li>
+<p><strong>Electronics bay.</strong> On the outside of the back wall, from top to bottom, sit the 24 V supply (with a cover over its terminals and the frame bonded to earth) and mains inlet, the fuse block with the power relay, the Teensy's stop switch and three converters, the USB hub, Teensy and servo adapter, and a shelf with the Jetson and the motion controller. Cables pass through a single grommeted opening in the back wall.</p>
+</li>
+<li>
+<p><strong>Cable holes.</strong> One in the back wall for everything electrical, and one more for the probe cable, whose position depends on the version.</p>
+</li>
 </ul>
 <h2 id="sensing">Sensing</h2>
-<p>The machine has to answer four questions the whole time it runs, and each has more than one sensor behind it. This is the part of the design that changed most in version 7, where two depth cameras and a wrist band gave way to cheaper parts that each do one narrow job.</p>
+<p>The machine has to answer four questions the whole time it runs, and each has more than one sensor behind it. This is the part of the design that changed most in version 7, where two depth cameras and a wrist band gave way to cheaper parts that each do one narrow job. Version 8 goes a step further and lets the probe measure the arm itself, by touch and by its own image.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -144,21 +180,27 @@
 </tr>
 <tr>
 <td></td>
-<td>Printed marker on the probe head</td>
-<td>Front of the probe holder</td>
-<td>Shows where the probe really is in the same camera view as the arm, so the two never have to be related through the gantry's own numbers alone</td>
-</tr>
-<tr>
-<td>What shape is the skin right under the probe?</td>
-<td>Four distance sensors</td>
-<td>On tabs around the probe face</td>
-<td>The distance to the skin on each side, which gives the height and the tilt needed to sit square, measured exactly where it matters</td>
+<td>Printed markers on the probe head</td>
+<td>Two facing up on opposite corners of the holder, one on its front</td>
+<td>Show where the probe really is in the same camera view as the arm, and catch a motor that has skipped a step</td>
 </tr>
 <tr>
 <td></td>
+<td>Four distance sensors</td>
+<td>On shelves at the front and back corners of the holder</td>
+<td>The distance to the skin as the probe comes down, and where the arm's edges are</td>
+</tr>
+<tr>
+<td>What height and tilt does the probe need along the arm?</td>
 <td>Load cell, used as a feeler</td>
-<td>In the head</td>
-<td>The fallback. Touching down at a few points maps the surface if the distance sensors struggle with gel or skin tone</td>
+<td>In the head, above the gimbal</td>
+<td>A very light touch every 20 mm. Each touch gives a height, and the difference between neighbours gives the pitch</td>
+</tr>
+<tr>
+<td>Is the probe square across the arm?</td>
+<td>The ultrasound image itself</td>
+<td>The top few millimetres of each frame, where the skin shows</td>
+<td>A tilted probe loses contact on one side and that side goes dark, so roll is nudged until both sides are equally bright</td>
 </tr>
 <tr>
 <td>Has the arm moved?</td>
@@ -170,13 +212,13 @@
 <td></td>
 <td>The webcams again</td>
 <td></td>
-<td>See the arm markers drift. A slow drift is followed, a quick move pauses the scan</td>
+<td>See the arm markers drift. A slow drift is followed, a larger move triggers a fresh touch, a quick move pauses the scan</td>
 </tr>
 <tr>
 <td>How is the probe sitting on the skin?</td>
 <td>Load cell</td>
 <td>In the head, above the gimbal</td>
-<td>Contact force, so Z stops at a light touch</td>
+<td>Contact force, held light and steady through the scan</td>
 </tr>
 <tr>
 <td></td>
@@ -218,7 +260,7 @@
 <tr>
 <td>Gantry from a donor 3D printer</td>
 <td>Buying motors, rails, controller and supply separately, or a used laser engraver frame</td>
-<td>One $179 purchase supplies most of the motion parts and a 350 W supply already matched to them.</td>
+<td>One \$179 purchase supplies most of the motion parts and a 350 W supply already matched to them.</td>
 </tr>
 <tr>
 <td>Two motors on Y</td>
@@ -242,13 +284,13 @@
 </tr>
 <tr>
 <td>Pen lifted by a micro servo</td>
-<td>A $103 linear actuator, and before that a solenoid</td>
-<td>The pen only has to travel about 15 mm and press with almost no force, which a $10 servo does easily.</td>
+<td>A \$103 linear actuator, and before that a solenoid</td>
+<td>The pen only has to travel about 15 mm and press with almost no force, which a \$10 servo does easily.</td>
 </tr>
 <tr>
 <td>Feedback bus servos (ST3215)</td>
 <td>Hobby servos (SF3218MG)</td>
-<td>They report their true angle, need one chained cable, and cost only about $3 more each.</td>
+<td>They report their true angle, need one chained cable, and cost only about \$3 more each.</td>
 </tr>
 <tr>
 <td>A preload spring on each tilt joint</td>
@@ -276,9 +318,9 @@
 <td>Depth cameras cost several times as much and are known to struggle on smooth bare skin. Markers give the webcams something they can always find.</td>
 </tr>
 <tr>
-<td>Distance sensors at the probe face</td>
-<td>Building the arm's whole surface from the cameras</td>
-<td>The only surface that matters is the patch under the probe, and four cheap sensors measure it directly at close range.</td>
+<td>Touching the arm to measure it</td>
+<td>Reading tilt from the distance sensors, or building the arm's surface from cameras</td>
+<td>The distance sensors sit only a few centimetres apart, so a 1 mm error becomes more than a degree of tilt, and gel can fool them. The load cell is the sensor we trust most, so it does the precise work and the distance sensors only find the skin and the edges.</td>
 </tr>
 <tr>
 <td>Hand grip, cradle and pressure pads</td>
@@ -319,6 +361,36 @@
 <td>Tilt pivot 55 mm above the probe face</td>
 <td>Pivoting at the servo shafts wherever they fall</td>
 <td>Tilting barely shifts the probe face, so less gantry correction is needed.</td>
+</tr>
+<tr>
+<td>Roll corrected from the ultrasound image</td>
+<td>A sensor that measures tilt across the arm</td>
+<td>A good image is the goal, so the image is the best judge. Only the skin layer at the top of the frame is compared, so a fistula lying off centre is not mistaken for tilt, and both sides dark together means too little pressure or gel, not tilt.</td>
+</tr>
+<tr>
+<td>Gel on the probe face, before the touch map</td>
+<td>Gel spread on the arm</td>
+<td>Nobody handles the arm after it is measured, the markers stay dry, and every touch is made through the same gel layer the scan uses.</td>
+</tr>
+<tr>
+<td>Head markers that face upward</td>
+<td>One marker on the front of the holder</td>
+<td>The overhead webcam saw the front marker almost edge-on. Two on top, on opposite corners, keep one in view at any yaw.</td>
+</tr>
+<tr>
+<td>Servo torque and motor current turned down</td>
+<td>Leaving both at full strength</td>
+<td>The floating head only limits downward force. At full strength a tilt servo could push about 50 N sideways at the probe face, which nothing else in the design would catch.</td>
+</tr>
+<tr>
+<td>Teensy holds the relay in through a stop switch</td>
+<td>The Teensy asking the Jetson to stop the motors</td>
+<td>The safety controller can now cut motor power by itself, and a crashed Teensy stops the rig.</td>
+</tr>
+<tr>
+<td>A head board with pins to spare</td>
+<td>The smallest board that fits exactly</td>
+<td>Four separate enable wires and the tilt sensor's reset line did not fit in eleven pins. A 36 by 18 mm board with 23 pins costs the same.</td>
 </tr>
 </tbody>
 </table></div>
@@ -386,7 +458,7 @@
 <tr>
 <td>Extra cost in the parts list</td>
 <td>None</td>
-<td>About $30 (camera and box)</td>
+<td>About \$30 (camera and box)</td>
 </tr>
 </tbody>
 </table></div>
@@ -400,6 +472,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>CAD version 8</td>
+<td>The probe measures the arm itself, by light touches for height and pitch and from its own image for roll, with gel applied to the probe face first. Head markers moved to face upward. Distance sensors redrawn at their real size on corner shelves. Larger head board. Sliding hand grip. Probe cable clipped above the load cell. Teensy stop switch on the relay, a cover on the supply terminals and an earth bond. Servo torque and motor current limits.</td>
+</tr>
 <tr>
 <td>CAD version 7</td>
 <td>Team design review. Depth cameras replaced by two webcams, a marker on the head and four distance sensors. Touchscreen and phone replaced by an iPad mini in a printed slot. Marker actuator replaced by a pen-lift micro servo. Wrist band dropped for a hand grip and cradle, pads rearranged into two columns. Preload springs on the tilt joints, a sensor board on the head, and a normally-closed stop button holding a relay.</td>
@@ -434,21 +510,51 @@
 </tr>
 </tbody>
 </table></div>
-<p>The early browser viewer has its own numbering and still shows the layout from before the detailed CAD. The 3D page on the project site shows CAD version 7.</p>
+<p>The early browser viewer has its own numbering and still shows the layout from before the detailed CAD. The 3D page on the project site shows CAD version 8.</p>
 <h2 id="known-limits-and-open-questions">Known limits and open questions</h2>
 <ul>
-<li><strong>Nothing has been built yet.</strong> Every dimension comes from the CAD model and supplier pages, and the probe bodies are modelled from published outer dimensions, not measured from the real probes.</li>
-<li><strong>Servo slack is unmeasured.</strong> No supplier publishes it. One degree of play moves the probe face about 1 mm. The preload springs are there to hide it, but the first servo to arrive should still be tested before the other two are ordered.</li>
-<li><strong>Head weight sets the force limit.</strong> The 7 N figure is an estimate and needs confirming by weighing the finished head, which is now a little heavier with the sensors and pen servo on it.</li>
-<li><strong>Webcam tracking is unproven on a real arm.</strong> Markers can wrinkle, tilt away from a camera or get covered by the probe head, so the two views need testing across the whole travel before the arm tracker is trusted.</li>
-<li><strong>Distance sensors next to gel and skin.</strong> These sensors time a pulse of infrared light, and wet gel or very dark or very pale skin may throw the reading off. The load cell touch-down is the fallback, and the sensor tabs in the CAD are drawn smaller than the real boards, so they need redrawing.</li>
-<li><strong>No sensor on the arm itself.</strong> With the wrist band gone, a fast twitch is caught only by the pads, and the pads also feel the probe pressing down, so their thresholds have to be tuned with the probe in contact.</li>
-<li><strong>The iPad is now a dependency.</strong> The Butterfly version only works with SDK access from Butterfly, an iPad the SDK supports, and a Wi-Fi link to the Jetson that stays up, and the iPad has to be charged outside the rig.</li>
-<li><strong>Ultrasound gel.</strong> The probe needs gel, and loose gel smears the ink mark. A solid gel pad over the probe face is the likely answer and is not yet in the design.</li>
-<li><strong>Scanning is stop-and-go.</strong> The probe moves, settles, corrects its tilt and then images. It does not glide continuously, which keeps the six axes in step at the cost of speed.</li>
-<li><strong>Reach.</strong> 210 mm of travel along the arm covers a typical fistula site but not a whole forearm in one pass, so the arm has to be placed with the site inside that window.</li>
-<li><strong>The Teensy cannot yet stop the motors by itself.</strong> A transistor in the relay's coil circuit, switched by the Teensy, is recommended and not yet in the CAD.</li>
-<li><strong>Open top.</strong> Fine for development, but a finished unit would want a lid to keep hands and light out.</li>
+<li>
+<p><strong>Nothing has been built yet.</strong> Every dimension comes from the CAD model and supplier pages, and the probe bodies are modelled from published outer dimensions, not measured from the real probes.</p>
+</li>
+<li>
+<p><strong>Touch mapping has to be very repeatable.</strong> A 1 mm error between two touches 20 mm apart is nearly 3° of pitch, so the working target is a spread of about 0.2 mm, and that has not been measured. Skin is soft, so the touch must be very light and made the same way every time.</p>
+</li>
+<li>
+<p><strong>Roll from the image can be fooled.</strong> An air gap in the gel or a hard vessel wall also darkens part of the picture. Comparing only the skin layer and keeping the correction slow and capped should cover it, and both need proving on a phantom.</p>
+</li>
+<li>
+<p><strong>Gel.</strong> Gel on the probe face thins out over a long pass and may need topping up, and gel left on the skin smears the ink mark. A solid gel pad over the probe face is the likely answer to the first, and the second is still open.</p>
+</li>
+<li>
+<p><strong>Skin shifts when the probe lifts.</strong> The tissue relaxes before the pen lands, which moves the target slightly. Light contact keeps this small, and the size of the error needs measuring.</p>
+</li>
+<li>
+<p><strong>Servo slack is unmeasured.</strong> No supplier publishes it. One degree of play moves the probe face about 1 mm. The preload springs are there to hide it, but the first servo to arrive should still be tested before the other two are ordered.</p>
+</li>
+<li>
+<p><strong>Head weight sets the force limit.</strong> The 7 N figure is an estimate and needs confirming by weighing the finished head.</p>
+</li>
+<li>
+<p><strong>Z may sink when power is cut.</strong> Whether the donor printer's lead screw holds the head with the motors off has not been checked. If it does not, the head would settle onto the arm after an emergency stop.</p>
+</li>
+<li>
+<p><strong>Webcam tracking is unproven on a real arm.</strong> Markers can wrinkle or tilt away from a camera, and the bridge passes between the overhead webcam and the arm at some positions.</p>
+</li>
+<li>
+<p><strong>No sensor on the arm itself.</strong> A fast twitch is caught only by the pads, and the pads also feel the probe pressing down, so their thresholds have to be tuned with the probe in contact.</p>
+</li>
+<li>
+<p><strong>The iPad is a dependency.</strong> The Butterfly version only works with SDK access from Butterfly, an iPad the SDK supports, and a Wi-Fi link to the Jetson that stays up. How the probe charges while clamped and whether it pauses itself when warm are also unconfirmed.</p>
+</li>
+<li>
+<p><strong>Marking near the ends of travel.</strong> The pen sits 48.5 mm along the holder from the probe centre, so that much of the 210 mm travel is used up when marking and a site at the very end of the scan cannot be marked.</p>
+</li>
+<li>
+<p><strong>Scanning is stop-and-go, and the touch map adds time.</strong> Eleven touches come before the scan, which keeps the system precise at the cost of speed.</p>
+</li>
+<li>
+<p><strong>Open top.</strong> Fine for development, but a finished unit would want a lid to keep hands and light out.</p>
+</li>
 </ul>
 <p>Part numbers and prices are in the <a href="parts-list.html">parts list</a>, part-by-part research notes are in the <a href="parts-research.html">parts research brief</a>, and the cable-by-cable map is in the <a href="wiring-software.html">wiring and software debrief</a>.</p>
 </article>

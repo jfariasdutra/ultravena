@@ -3,7 +3,7 @@ title: Parts Research Brief
 nav: Parts Research
 order: 5
 summary: What each part does, the current pick, and what to look for when hunting for something cheaper or better.
-updated: 2026-11-26
+updated: 2026-12-02
 pdf: assets/files/ultravena-parts-research.pdf
 ---
 
@@ -34,8 +34,8 @@ The probe hangs from a three-axis gantry (X across the arm, Y along it, Z up and
 1. **Arm in, lights on.** The user rests an arm on the padded rest and holds the grip at the far end. LED strips light the inside so the cameras can see.
 2. **Find the arm.** Two webcams, one overhead and one at the side, find printed markers stuck on the skin and a matching marker on the probe head, which tells the computer where the arm and the probe are.
 3. **Pick a start.** The user taps a spot on the iPad, which shows the camera view of the arm.
-4. **Travel and touch down.** The gantry carries the probe above that spot. Four small distance sensors around the probe face measure how far the skin is on each side, the servos tilt the probe square to it, and Z lowers it until the load cell feels light contact.
-5. **Scan.** The probe steps along the arm. At each step the computer receives the live ultrasound image (in the Butterfly build the iPad app gets it from the Butterfly SDK and passes it on) and a trained model outlines the vessel.
+4. **Travel and touch down.** The gantry carries the probe above that spot. Gel goes onto the probe face first. Four small distance sensors find the skin and the arm's edges, and the probe then touches the skin very lightly every 20 mm, which tells the machine the height and the tilt to hold along the arm.
+5. **Scan.** The probe steps along the arm. At each step the computer receives the live ultrasound image (in the Butterfly build the iPad app gets it from the Butterfly SDK and passes it on) and a trained model outlines the vessel. The same image squares the probe across the arm, since a tilted probe leaves one side of the picture dark.
 6. **Watch for movement.** Throughout, pressure pads under the arm and the webcams check the arm has not moved. A slow drift is followed, and a quick move stops the scan.
 7. **Choose the point.** Software picks the cannulation point from the vessel's depth, width and position.
 8. **Mark it.** The probe lifts slightly, the gantry shifts by a known offset so the marker sits over that point, and a micro servo dips an ink pen onto the skin.
@@ -79,7 +79,7 @@ Three servos turn the probe: yaw spins it about its own axis, pitch and roll til
 
 **The problem is slack, not strength.** Tilting the probe while it presses on the arm takes about 0.2 N·m (roughly 2 kg·cm). Every option below has at least seven times that. What limits accuracy is that ordinary hobby servos have loose gears, about a degree of play, and never report where they really are. One degree of tilt moves the probe face about 1 mm and shifts the ink mark by a similar amount.
 
-The CAD model (version 7) uses the Waveshare ST3215. The hobby servo stays as the fallback, and the Dynamixel is the upgrade if testing shows the ST3215 is not good enough.
+The CAD model (version 8) uses the Waveshare ST3215, with its torque limit turned well down so a servo can never shove the probe sideways into the arm. The hobby servo stays as the fallback, and the Dynamixel is the upgrade if testing shows the ST3215 is not good enough.
 
 |  | Hobby servo (fallback) | Feedback servo, budget (current pick) | Feedback servo, premium |
 | --- | --- | --- | --- |
@@ -130,7 +130,7 @@ The CAD model (version 7) uses the Waveshare ST3215. The hobby servo stays as th
 
 ## Probe head
 
-The head is everything that hangs from the Z slide, which means a floating mount, the load cell, a small sensor board, the three servos with their springs, the printed gimbal that holds the probe, the tilt sensor, four distance sensors, a tracking marker and the marking pen.
+The head is everything that hangs from the Z slide, which means a floating mount, the load cell, a small sensor board, the three servos with their springs, the printed gimbal that holds the probe, the tilt sensor, four distance sensors, three tracking markers and the marking pen.
 
 The head **floats**. It hangs on two guide rods and lifts freely by 15 mm if the probe is pushed up, so the most it can ever press on the arm is its own weight (about 7 N by estimate with the heavier servos, to be confirmed by weighing the finished head). This is the mechanical safety limit and must not be designed out.
 
@@ -142,13 +142,13 @@ The head **floats**. It hangs on two guide rods and lifts freely by 15 mm if the
 | Lift switch | Trips the moment the head starts to float, which tells the motors to stop | One of the four limit switches in the motion table | Counted there | Same choices as the limit switches. |
 | Load cell | Measures how hard the probe presses, so Z can stop at light contact | SparkFun SEN-14729, 5 kg bar (TAL220B) | 15.50 confirmed | A 1 or 2 kg bar of the same size, for finer readings. |
 | Load cell amplifier | Turns the load cell's tiny signal into a number the head sensor board reads. Mounted on the head, so the weak signal travels only a few centimetres. | SparkFun SEN-13879 (HX711) | 4.95 confirmed | Amplifier boards with a standard two-wire data bus. |
-| Head sensor board | Reads the load cell, tilt sensor and distance sensors, drives the marker servo, and sends everything to the microcontroller down one serial lead | Adafruit QT Py class board (Adafruit 4900) | 9.95 estimate | Any small 3.3 V board with more than eleven pins, which would leave a spare. |
+| Head sensor board | Reads the load cell, tilt sensor and distance sensors, drives the marker servo, and sends everything to the microcontroller down one serial lead | Adafruit ItsyBitsy RP2040 (Adafruit 4888), 36 × 18 mm, 23 pins | 9.95 confirmed | The smaller QT Py or XIAO class boards, which have exactly eleven pins and so leave nothing spare. |
 | Printed gimbal (yaw mount, yoke, pitch ring, probe holder) | The nested frames that let the three servos turn the probe about a point 55 mm above its face | Printed in-house, one set per probe | Filament | A print service, or a stiffer material, if the parts flex. |
 | Preload springs (× 3) | Hold each tilt joint against one side of its gear slack so the probe does not wobble | Light springs, one per joint (no supplier chosen) | 8.00 estimate for the set | A spring assortment, so the right stiffness can be found by trial. |
 | Probe clamp screws and padding | Hold the probe in its holder without marking it | M3 screws with a strip of thin foam | In the wiring and fasteners lot | None needed. |
 | Tilt sensor | Reads the probe's true pitch and roll from gravity, as a check on the servos | Adafruit 4754 (BNO085) | 29.50 confirmed | Cheaper motion sensors. |
-| Distance sensors (× 4) | Measure how far the skin is on each side of the probe face, which gives the height and the tilt needed to sit square | Adafruit 5396 (VL53L4CD) | 14.95 each confirmed | Smaller boards carrying the same chip; other short-range time-of-flight sensors. |
-| Head tracking marker | A printed pattern on the front of the probe holder that the webcams use to see where the probe is | Printed in-house on sticker paper | 0 | None needed. |
+| Distance sensors (× 4) | Find the skin as the probe comes down, and the edges of the arm. Height and tilt now come from light touches and from the image | Adafruit 5396 (VL53L4CD) | 14.95 each confirmed | Smaller boards carrying the same chip; other short-range time-of-flight sensors. |
+| Head tracking marker | Three printed patterns on the probe holder (two facing up on opposite corners, one on the front) that the webcams use to see where the probe is | Printed in-house on sticker paper | 0 | None needed. |
 | Marker servo | Lifts and dips the ink pen | Adafruit 1143 (MG90D micro servo) | 9.95 confirmed | Any 9 gram metal-gear micro servo. |
 | Pen guide and servo shelf | Hold the pen upright beside the probe holder, 48.5 mm from the probe centre (44 mm on the Vscan), with the servo above it | Printed in-house, part of the probe holder | Filament | None needed. |
 | Marker pen | Leaves the dot | A skin-safe marker | 0 | Surgical skin markers. |
@@ -157,16 +157,16 @@ The head **floats**. It hangs on two guide rods and lifts freely by 15 mm if the
 
 - **Floating mount:** it must slide freely even when the head is tilted or pushed sideways, with at least 15 mm of travel. Sticky bushings defeat the safety limit.
 - **Load cell:** bar type, about 80 × 12.7 × 12.7 mm, four wires. It carries the head's weight (about 730 g before the new sensors) all the time, so capacity must exceed that plus the pressing force.
-- **Amplifier:** runs from 3.3 V, and offers at least 80 readings per second.
-- **Head sensor board:** 3.3 V logic, a serial port, a two-wire sensor bus, at least eleven usable pins, and small and light enough to ride on the Z slide.
+- **Amplifier:** runs from 3.3 V, and offers at least 80 readings per second (check the board's speed jumper, since some ship set to 10). Touch mapping depends on this.
+- **Head sensor board:** 3.3 V logic, a serial port, a two-wire sensor bus, at least twelve usable pins with a few to spare, and small and light enough to ride on the Z slide.
 - **Tilt sensor:** does its own sensor fusion on the chip, is accurate to about 1°, runs from 3.3 V, and can share a bus with other sensors or fall back to a simple serial mode.
-- **Distance sensors:** time-of-flight type that reads from a few millimetres out to at least 100 mm with roughly 1 mm resolution, an enable pin so four can share one bus, and a board small enough to sit beside the probe face. The current pick is about 25.5 × 17.7 mm, which is larger than the tabs drawn in the CAD, so a smaller board would save a redraw. Check how each behaves on skin and near wet gel.
+- **Distance sensors:** time-of-flight type that reads from a few millimetres out to at least 100 mm with roughly 1 mm resolution, an enable pin so four can share one bus, and a board small enough to sit beside the probe face. The current pick is about 25.5 × 17.7 mm, and the shelves in the CAD now fit it. Check how each behaves on skin and near wet gel.
 - **Springs:** strong enough to hold the joint against its slack with the probe's weight on it, and light enough that the servo does not run warm fighting them. This will take a trial or two.
 - **Marker servo:** the linear actuator it replaced was the most overpriced part in the old list. The job needs about 15 mm of pen travel and almost no force. Look for a 9 gram class servo with metal gears that runs on 5 V and accepts a 3.3 V control pulse.
 
 ## Sensing the arm
 
-The machine has to know where the arm is, what the skin under the probe looks like, and whether the arm has moved. In version 7 the two depth cameras and the wrist band are gone. Two webcams and printed markers now find the arm, four distance sensors at the probe face (listed with the head above) read the skin, and a hand grip with six pressure pads keeps the arm still and notices when it is not.
+The machine has to know where the arm is, what the skin under the probe looks like, and whether the arm has moved. In version 7 the two depth cameras and the wrist band are gone. Two webcams and printed markers now find the arm, the probe measures the skin itself by touch and from its own image (four distance sensors, listed with the head above, find the skin and the edges first), and a hand grip with six pressure pads keeps the arm still and notices when it is not.
 
 | Part | What it does | Current pick | Price (USD) | Other options to price |
 | --- | --- | --- | --- | --- |
@@ -176,7 +176,7 @@ The machine has to know where the arm is, what the skin under the probe looks li
 | Tracking markers on the arm (× 4) | Printed patterns stuck on the skin that the cameras can locate exactly | Printed in-house on sticker paper | 0 | None needed. |
 | Pressure pads (× 6) | Feel the arm lift, roll or slide on the rest. Laid out as two columns of three. | Adafruit 1075 square force sensor | 5.95 each confirmed, out of stock | Pololu 1645, same size, 20.49 confirmed. |
 | Pad resistors (× 6) | Each pad needs one fixed resistor so the microcontroller can read it | 10 kΩ resistors | In the wiring and fasteners lot | None needed. |
-| Hand grip and forearm cradle | Give the hand something to hold and steady the forearm, which prevents most movement before a sensor has to catch it | Printed in-house, on the arm rest | Filament | A soft bicycle-style grip slipped over the printed post. |
+| Hand grip and forearm cradle | Give the hand something to hold and steady the forearm, which prevents most movement before a sensor has to catch it | Printed in-house, sliding 90 mm on two slotted rails to suit different arm lengths | Filament | A soft bicycle-style grip slipped over the printed post. |
 
 **What to look for**
 
@@ -214,7 +214,7 @@ The Jetson is the machine's brain. It runs the vessel-finding model on each ultr
 
 ## Power, safety and lighting
 
-One 24 V supply feeds everything. Three converters step it down, giving 12 V for the Jetson and lights, a separate 12 V for the three servos, and 5 V for the USB hub, the head sensor board and the marker servo. The emergency stop is a normally-closed button that holds a relay in, and the relay carries 24 V to the motion controller and the servo converter, so everything that moves loses power when the button is pressed or its wire breaks, while the computer and sensors stay on. Peak draw is about 230 W of the supply's 350 W.
+One 24 V supply feeds everything. Three converters step it down, giving 12 V for the Jetson and lights, a separate 12 V for the three servos, and 5 V for the USB hub, the head sensor board and the marker servo. The emergency stop is a normally-closed button that holds a relay in, the Teensy holds the same relay in through a small stop switch of its own, and the relay carries 24 V to the motion controller and the servo converter, so everything that moves loses power when the button is pressed or its wire breaks, while the computer and sensors stay on. Peak draw is about 230 W of the supply's 350 W.
 
 | Part | What it does | Current pick | Price (USD) | Other options to price |
 | --- | --- | --- | --- | --- |
@@ -258,21 +258,21 @@ The enclosure is a frame of 20 mm aluminium extrusion with panels on the back an
 | Cable grommets | Line the holes where cables pass through the back wall and the front panel | Rubber grommets, about six | In the wiring and fasteners lot | Inner hole wide enough for a USB plug. |
 | Cable tray | Carries the fixed cable run along the back wall | Printed in-house | Filament | None needed. |
 | Printing filament | Gimbal, probe holder, iPad slot, hand grip, cradles, brackets, shelf, cable tray | 1 kg | 20 estimate | A material that does not creep under the servos' load. |
-| Wire, cable chain, fasteners | 50 wires in the current model, plus every small item marked as in this lot | One lot | 50 estimate | Flexible cable rated for repeated bending on the moving runs. |
+| Wire, cable chain, fasteners | 52 wires in the current model, plus every small item marked as in this lot | One lot | 50 estimate | Flexible cable rated for repeated bending on the moving runs. |
 | Arm rest padding | Comfort, and a base for the cradle and the pads | Foam | 15 estimate | Wipe-clean surface. |
 | Display unit and light box (Vscan build) | The Vscan's own screen, enclosed so the camera reads it without glare | The Vscan display unit in a printed box on the outside wall | Filament | Matte black inside, with a slot for the probe cable. |
 | Camera for the display (Vscan build) | Reads the Vscan's screen inside the light box | Arducam IMX219 for Jetson (SparkFun SEN-28170) | 19.95 confirmed | Sharp focus at about 150 mm; a connector that matches the Jetson kit. |
 
 ## Problems no part solves yet
 
-These need research as much as any part above. Getting the ultrasound image into the Jetson used to head this list and has been removed, because Butterfly's SDK hands the frames straight to the team's iPad app.
+These need research as much as any part above. Getting the ultrasound image into the Jetson used to head this list and has been removed, because Butterfly's SDK hands the frames straight to the team's iPad app. Version 8 adds two questions of its own, which are how repeatable a light touch on skin can be made (the working target is about 0.2 mm) and how well the image can steer the probe's roll on a real arm.
 
 - **Ultrasound gel.** The probe needs gel to see anything, loose gel smears the ink mark, and gel near the distance sensors may confuse them. Research solid gel pads that clip over a probe face.
 - **Putting Doppler and biplane to use.** Telling artery from vein is no longer a missing capability, since the Butterfly has Doppler (which shows blood flow) and biplane imaging (two views at right angles at once). The SDK offers colour Doppler frames to the app. Biplane is not mentioned in its documentation, so that is a question for Butterfly. What remains after that is software, meaning how fast the frames arrive in each mode and how the vessel-finding model should use flow.
 - **The Vscan build has no such stream.** It still reads its image by camera from the display, so anything we build on Doppler data will work on the Butterfly build only unless GE offers an equivalent.
 - **Servo slack is unmeasured.** No supplier publishes it, so the first ST3215 that arrives should be tested, with and without its spring, before the other two are ordered.
 - **Tracking an arm with plain webcams.** Whether two webcams and printed markers can hold the arm's position to a millimetre or two, how the markers behave when skin stretches or the probe head covers one, and how fast a move has to be before the scan should pause.
-- **Distance sensors on skin.** Whether short-range time-of-flight sensors read reliably on different skin tones, on hair and next to gel. The load cell touching down at a few points is the fallback.
+- **Distance sensors on skin.** Whether short-range time-of-flight sensors read reliably on different skin tones, on hair and next to gel. This matters less in version 8, where the sensors only find the skin and the edges.
 - **The wireless link.** The delay and the dropouts between the iPad and the Jetson, measured in the room the rig will be used in.
 
 ## Sources

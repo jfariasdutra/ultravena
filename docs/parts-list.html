@@ -29,9 +29,9 @@
 <header class="doc-head">
 <h1>Parts List</h1>
 <p class="lede">Every part to order, with supplier, part number, price and what still needs checking.</p>
-<p class="meta">Updated 26 Nov 2026 · <a href="assets/files/ultravena-parts-list.pdf">Download as PDF</a></p>
+<p class="meta">Updated 2 Dec 2026 · <a href="assets/files/ultravena-parts-list.pdf">Download as PDF</a></p>
 </header>
-<p>The full build comes to about $1,390 before shipping and tax, of which $987 is confirmed supplier pricing and the rest is estimated. That is about $765 less than the previous version, after the team's design review.</p>
+<p>The full build comes to about \$1,390 before shipping and tax, of which \$997 is confirmed supplier pricing and the rest is estimated. The total did not move in CAD version 8, which changed how the arm is measured and fixed several details without adding cost.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -44,7 +44,7 @@
 <tr>
 <td>Order list (parts with a listing)</td>
 <td>1,155</td>
-<td>987</td>
+<td>997</td>
 </tr>
 <tr>
 <td>Parts to make or source locally</td>
@@ -63,7 +63,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The largest lines are now the Jetson ($249) and the donor printer ($179). The iPad mini that replaces the touchscreen and phone is supplied by the team and is not counted. This list follows the UltraVena CAD model: whenever the design changes, the affected rows are updated and the change is recorded in the change log at the end. Prices are not rechecked automatically.</p>
+<p>The largest lines are now the Jetson (\$249) and the donor printer (\$179). The iPad mini that replaces the touchscreen and phone is supplied by the team and is not counted. This list follows the UltraVena CAD model: whenever the design changes, the affected rows are updated and the change is recorded in the change log at the end. Prices are not rechecked automatically.</p>
 <h2 id="order-list">Order list</h2>
 <p>Every price below marked Confirmed was read from the supplier's page on 23, 24 or 26 Nov 2026. Prices exclude shipping and tax.</p>
 <h3 id="motion">Motion</h3>
@@ -87,7 +87,7 @@
 <td>179.00</td>
 <td>179.00</td>
 <td>Confirmed</td>
-<td>Supplies three of the four axis motors, the motion controller, the 24 V 350 W supply, belts and rails. Best Buy lists it at $199.</td>
+<td>Supplies three of the four axis motors, the motion controller, the 24 V 350 W supply, belts and rails. Best Buy lists it at \$199.</td>
 </tr>
 <tr>
 <td><a href="https://www.pololu.com/product/2267" target="_blank" rel="noopener">Stepper motor, NEMA 17, 42 × 38 mm, 1.7 A</a> (Pololu)</td>
@@ -123,7 +123,7 @@
 <td>21.99</td>
 <td>65.97</td>
 <td>Confirmed</td>
-<td>Yaw, pitch and roll. Replaces the SunFounder SF3218MG hobby servo ($18.58), which stays the fallback. 6 to 12.6 V, 2.7 A stall, 89 g, built-in position sensor that reports angle, load and temperature back. Gear slack is not published, so test one before buying three.</td>
+<td>Yaw, pitch and roll. Replaces the SunFounder SF3218MG hobby servo (\$18.58), which stays the fallback. 6 to 12.6 V, 2.7 A stall, 89 g, built-in position sensor that reports angle, load and temperature back. Gear slack is not published, so test one before buying three.</td>
 </tr>
 <tr>
 <td><a href="https://www.waveshare.com/bus-servo-adapter-a.htm" target="_blank" rel="noopener">Waveshare Bus Servo Adapter (A)</a></td>
@@ -193,7 +193,7 @@
 <td>9.95</td>
 <td>9.95</td>
 <td>Confirmed</td>
-<td>Lifts and lowers the marker pen. Replaces the Actuonix linear servo ($102.94). 4.8 to 6 V, 22.8 x 12.2 x 28.5 mm, 13.4 g. The pen tip is spring-loaded, so the spring sets how hard it presses. In stock.</td>
+<td>Lifts and lowers the marker pen. Replaces the Actuonix linear servo (\$102.94). 4.8 to 6 V, 22.8 x 12.2 x 28.5 mm, 13.4 g. The pen tip is spring-loaded, so the spring sets how hard it presses. In stock.</td>
 </tr>
 <tr>
 <td>Floating head hardware: two 6 mm guide rods, two bushings, two stop collars</td>
@@ -211,16 +211,16 @@
 <td>14.95</td>
 <td>59.80</td>
 <td>Confirmed</td>
-<td>Four around the probe, looking down. Together they measure the skin's local tilt and distance before contact, and one reading far means an edge. About 1 to 1300 mm range, 25.5 x 17.7 mm board, which is larger than the 10 x 13 mm drawn in CAD. In stock.</td>
+<td>Four at the front and back corners of the probe holder, looking down. They find the skin as the probe comes down, and one reading far means an edge of the arm. Tilt now comes from light touches and from the ultrasound image, not from these. About 1 to 1300 mm range, 25.5 x 17.7 mm board, which the shelves in CAD version 8 now match. In stock.</td>
 </tr>
 <tr>
-<td>Head sensor board, Adafruit QT Py RP2040 or similar</td>
-<td>4900</td>
+<td>Adafruit ItsyBitsy RP2040 (head sensor board)</td>
+<td>4888</td>
 <td>1</td>
 <td>9.95</td>
 <td>9.95</td>
-<td>Estimate</td>
-<td>Small microcontroller on the Z slide. Reads the four distance sensors, the tilt sensor and the load cell, drives the marker servo, and sends everything to the Teensy down one cable. Price not read from the supplier page.</td>
+<td>Confirmed</td>
+<td>Small microcontroller on the Z slide. Reads the four distance sensors, the tilt sensor and the load cell, drives the marker servo, and sends everything to the Teensy down one cable. 36 x 18 mm with 23 pins, so each distance sensor gets its own enable wire and eleven pins stay spare. Replaces the QT Py class board, which had exactly enough pins and none to spare. 6 in stock when checked.</td>
 </tr>
 </tbody>
 </table></div>
@@ -245,7 +245,7 @@
 <td>39.99</td>
 <td>79.98</td>
 <td>Confirmed</td>
-<td>Replace the two RealSense D405 depth cameras (about $700). One high for the view the user taps on, one low on a side wall that sees under the bridge. They track the printed markers on the arm and on the probe head. 1080p at 30 frames a second, 71 degree horizontal view, manual focus, 38 x 38 mm board, plugs in as a standard USB camera. Stock not shown on the page.</td>
+<td>Replace the two RealSense D405 depth cameras (about \$700). One high for the view the user taps on, one low on a side wall that sees under the bridge. They track the printed markers on the arm and on the probe head. 1080p at 30 frames a second, 71 degree horizontal view, manual focus, 38 x 38 mm board, plugs in as a standard USB camera. Stock not shown on the page.</td>
 </tr>
 <tr>
 <td><a href="https://www.adafruit.com/products/1075" target="_blank" rel="noopener">Adafruit square force-sensitive resistor</a></td>
@@ -254,7 +254,7 @@
 <td>5.95</td>
 <td>35.70</td>
 <td>Confirmed</td>
-<td>Pressure pads, 38 mm square, now laid out in two columns of three so a rolling arm shifts weight between columns. Out of stock at Adafruit when checked. <a href="https://www.pololu.com/product/1645" target="_blank" rel="noopener">Pololu 1645</a> is the same size at $20.49.</td>
+<td>Pressure pads, 38 mm square, now laid out in two columns of three so a rolling arm shifts weight between columns. Out of stock at Adafruit when checked. <a href="https://www.pololu.com/product/1645" target="_blank" rel="noopener">Pololu 1645</a> is the same size at \$20.49.</td>
 </tr>
 </tbody>
 </table></div>
@@ -306,7 +306,7 @@
 <td>0.00</td>
 <td>0.00</td>
 <td>Not counted</td>
-<td>Replaces the 7 inch touchscreen ($53.99) and the phone. Runs the team's control app, holds the Butterfly probe through its USB-C port, and talks to the Jetson over Wi-Fi. Sits in a printed slot on the front panel and lifts out to charge. 195.4 x 134.8 x 6.3 mm.</td>
+<td>Replaces the 7 inch touchscreen (\$53.99) and the phone. Runs the team's control app, holds the Butterfly probe through its USB-C port, and talks to the Jetson over Wi-Fi. Sits in a printed slot on the front panel and lifts out to charge. 195.4 x 134.8 x 6.3 mm.</td>
 </tr>
 <tr>
 <td>Powered USB 3 hub, 7 port</td>
@@ -376,7 +376,7 @@
 <td>15.00</td>
 <td>15.00</td>
 <td>Estimate</td>
-<td>Replaces the DFRobot FIT0156, which DigiKey lists as normally open, the wrong kind. One candidate is the <a href="https://www.digikey.ca/en/products/detail/excel-cell-electronic-co-ltd/ECS-22RE1RM1Q-010Q/25812945" target="_blank" rel="noopener">Excel Cell ECS-22RE1RM1Q-010Q</a>, normally closed, 10 A, twist reset, C$12.61 at DigiKey Canada but out of stock with a 10 week lead. IDEC AVW401-R and Eaton M22-PVT-K01 are others to price.</td>
+<td>Replaces the DFRobot FIT0156, which DigiKey lists as normally open, the wrong kind. One candidate is the <a href="https://www.digikey.ca/en/products/detail/excel-cell-electronic-co-ltd/ECS-22RE1RM1Q-010Q/25812945" target="_blank" rel="noopener">Excel Cell ECS-22RE1RM1Q-010Q</a>, normally closed, 10 A, twist reset, C\$12.61 at DigiKey Canada but out of stock with a 10 week lead. IDEC AVW401-R and Eaton M22-PVT-K01 are others to price.</td>
 </tr>
 <tr>
 <td>Power relay, 24 V coil, 30 A or more</td>
@@ -485,13 +485,13 @@
 <td>Printing filament, 1 kg</td>
 <td>1</td>
 <td>20</td>
-<td>Gimbal, probe holder with its pen guide and sensor tabs, iPad slot, camera brackets, hand grip posts, shelf brackets.</td>
+<td>Gimbal, probe holder with its pen guide, sensor shelves and marker plates, iPad slot, camera brackets, hand grip posts, probe cable clamp, supply terminal cover, shelf brackets.</td>
 </tr>
 <tr>
 <td>Wire, connectors, cable chain, grommets, fasteners</td>
 <td>1 lot</td>
 <td>50</td>
-<td>Wire gauges are not yet specified.</td>
+<td>Wire gauges are not yet specified. Now also covers the transistor for the Teensy's stop switch, the earth bond lead and the two slotted rails the hand grip slides on.</td>
 </tr>
 <tr>
 <td>Arm rest padding and hand grip</td>
@@ -503,7 +503,7 @@
 <td>Tracking markers</td>
 <td>5</td>
 <td>0</td>
-<td>Printed on paper or sticker sheet. Four go on the arm and one on the probe head, so the cameras see both in the same picture.</td>
+<td>Printed on paper or sticker sheet. Four go on the arm and three on the probe head (two facing up on opposite corners, one on the front), so the overhead camera can read the head at any angle. The count is now seven.</td>
 </tr>
 <tr>
 <td>Skin-safe marker pen with a spring-loaded tip</td>
@@ -515,23 +515,66 @@
 </table></div>
 <h2 id="check-before-ordering">Check before ordering</h2>
 <ul class="tasks">
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Butterfly SDK and the iPad mini.</strong> Butterfly publishes an iOS imaging SDK that gives an app live B-mode and Color Doppler frames from a probe plugged into the iPad. Get the access token and client key from Butterfly, confirm the team's iPad mini is on Butterfly's supported device list and runs iOS 18 or newer, and note that biplane is not mentioned on the SDK page. The Vscan route (camera on its display) is in the list.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Gel.</strong> Decide between gel applied by hand before the scan and a solid gel pad clipped over the probe face. Loose gel will smear the marker ink.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Force limit.</strong> Designed in CAD version 5 as a floating head. Weigh the finished head to confirm the limit, and test that the lift switch stops the motors before any use on a person.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Z slide bearing.</strong> Designed in CAD version 5 as a linear rail with two carriages. Choose a supplier for the rail; no listing is confirmed yet.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Webcams and markers.</strong> Before buying both, test one camera tracking a 20 mm printed marker on skin while the arm is nudged by 1 mm, and test that both cameras can see the probe head marker together.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Distance sensors near gel.</strong> Wet gel is shiny and may confuse the sensors. Test one over a gelled forearm at 10 to 40 mm before buying four. The fallback needs no parts: touch down gently at three points and work out the tilt from the load cell.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Donor printer.</strong> Confirm the Ender-3 V3 SE's limit switches and mains inlet can be reused, and that its controller can be reflashed to drive two Y motors. If not, swap in a generic four-driver board.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Pololu converters are backorder only.</strong> Ask for a lead time, or pick in-stock equivalents with the same ratings (12 V at 4.5 A, 12 V at 15 A, 5 V at 5 A).</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Servo power path.</strong> Waveshare lists 2.7 A stall per servo at 12 V, so 8.1 A with all three stalled, against 15 A from the servo converter. Confirm the bus adapter's power terminal and the servo chain cable can carry that, and wire 12 V straight to the first servo if not.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Servo slack and springs.</strong> A teammate found a test showing about three times the 0.3 degree target, close to 1 mm at the probe face. Each joint now has a spring that holds its gears to one side. Choose spring stiffness so the spring always wins over the probe's weight at full tilt, and check the servos do not run hot holding against it.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Signal levels.</strong> The Teensy and the head sensor board are 3.3 V boards. Confirm the marker servo accepts a 3.3 V control pulse while powered from 5 V, and that the bus adapter's serial pins work at 3.3 V.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Head sensor board.</strong> The four distance sensors share one address, so each needs its own enable wire from the board. Confirm the chosen board has enough pins for four enables, the sensor bus, the load cell amplifier, the tilt sensor, the marker servo and the serial link to the Teensy (11 in all if one sensor keeps its default address and only three get an enable wire, which is exactly what the QT Py offers and leaves nothing spare), or pick a larger board.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Marker lift.</strong> The pen needs about 15 mm of travel (the tip rides 8 mm above the probe face). Check the micro servo's arm gives that, and pick a spring for the tip that marks clearly without pressing hard.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Emergency stop and relay.</strong> Choose an in-stock normally-closed, twist-release stop button and a relay with a 24 V coil. Confirm the relay's contact rating on DC covers the 6.5 A motor branch.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Camera cable for the Vscan build.</strong> The Arducam module has a 15-pin connector; confirm the Jetson kit's connector and buy an adapter cable if needed.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Out-of-stock items.</strong> The pressure pads were out of stock at Adafruit when checked.</li>
-<li class="task"><span class="box" aria-hidden="true"></span><strong>Jetson Wi-Fi.</strong> The iPad talks to the Jetson over Wi-Fi. NVIDIA's page says the kit comes with a wireless module fitted. Confirm it can host its own network, and that antennas are included.</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Butterfly SDK and the iPad mini.</strong> Butterfly publishes an iOS imaging SDK that gives an app live B-mode and Color Doppler frames from a probe plugged into the iPad. Get the access token and client key from Butterfly, confirm the team's iPad mini is on Butterfly's supported device list and runs iOS 18 or newer, and note that biplane is not mentioned on the SDK page. The Vscan route (camera on its display) is in the list.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Gel.</strong> Decide between gel applied by hand before the scan and a solid gel pad clipped over the probe face. Loose gel will smear the marker ink.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Force limit.</strong> Designed in CAD version 5 as a floating head. Weigh the finished head to confirm the limit, and test that the lift switch stops the motors before any use on a person.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Z slide bearing.</strong> Designed in CAD version 5 as a linear rail with two carriages. Choose a supplier for the rail; no listing is confirmed yet.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Webcams and markers.</strong> Before buying both, test one camera tracking a 20 mm printed marker on skin while the arm is nudged by 1 mm, and test that both cameras can see the probe head marker together.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Touch mapping.</strong> The probe now measures the arm by touching it lightly every 20 mm. Before trusting it, touch the same spot on a phantom many times and check the heights agree to about 0.2 mm, and check the load cell amplifier's speed setting, since the SparkFun board is believed to ship at 10 readings a second and need a jumper changed for 80.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Distance sensors near gel.</strong> Wet gel is shiny and may confuse the sensors. Test one over a gelled forearm at 10 to 40 mm before buying four. They are only used to find the skin and the arm's edges now, so a rough reading is enough.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Gel on the probe face.</strong> Gel now goes on the probe, not the arm, before the touches. Check how far along a scan it lasts before it needs topping up, and try a solid gel pad clipped over the face.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Donor printer.</strong> Confirm the Ender-3 V3 SE's limit switches and mains inlet can be reused, and that its controller can be reflashed to drive two Y motors. If not, swap in a generic four-driver board.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Pololu converters are backorder only.</strong> Ask for a lead time, or pick in-stock equivalents with the same ratings (12 V at 4.5 A, 12 V at 15 A, 5 V at 5 A).</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Servo power path.</strong> Waveshare lists 2.7 A stall per servo at 12 V, so 8.1 A with all three stalled, against 15 A from the servo converter. Confirm the bus adapter's power terminal and the servo chain cable can carry that, and wire 12 V straight to the first servo if not.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Servo slack and springs.</strong> A teammate found a test showing about three times the 0.3 degree target, close to 1 mm at the probe face. Each joint now has a spring that holds its gears to one side. Choose spring stiffness so the spring always wins over the probe's weight at full tilt, and check the servos do not run hot holding against it.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Signal levels.</strong> The Teensy and the head sensor board are 3.3 V boards. Confirm the marker servo accepts a 3.3 V control pulse while powered from 5 V, and that the bus adapter's serial pins work at 3.3 V.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Head sensor board.</strong> The four distance sensors share one address, so each has its own enable wire from the board. The ItsyBitsy RP2040 has 23 pins and the plan uses 12, so this is settled. What is left to confirm is that the tilt sensor behaves on a bus shared with the distance sensors.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Force limits that are settings, not parts.</strong> Set a low torque limit on the three servos and turn the X and Y motor current down, since nothing else limits a sideways push on the arm. Check too whether the Z lead screw holds the head up when motor power is cut.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Marker lift.</strong> The pen needs about 15 mm of travel (the tip rides 8 mm above the probe face). Check the micro servo's arm gives that, and pick a spring for the tip that marks clearly without pressing hard.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Emergency stop and relay.</strong> Choose an in-stock normally-closed, twist-release stop button and a relay with a 24 V coil. Confirm the relay's contact rating on DC covers the 6.5 A motor branch.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Camera cable for the Vscan build.</strong> The Arducam module has a 15-pin connector; confirm the Jetson kit's connector and buy an adapter cable if needed.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Out-of-stock items.</strong> The pressure pads were out of stock at Adafruit when checked.</p>
+</li>
+<li class="task">
+<p><span class="box" aria-hidden="true"></span><strong>Jetson Wi-Fi.</strong> The iPad talks to the Jetson over Wi-Fi. NVIDIA's page says the kit comes with a wireless module fitted. Confirm it can host its own network, and that antennas are included.</p>
+</li>
 </ul>
 <h2 id="change-log">Change log</h2>
 <div class="table-wrap"><table>
@@ -544,14 +587,19 @@
 </thead>
 <tbody>
 <tr>
+<td>2 Dec 2026</td>
+<td>CAD model version 8 (touch mapping, fixes from the review before the build)</td>
+<td>Head sensor board changed from a QT Py class board to the Adafruit ItsyBitsy RP2040 at the same price, now confirmed. Tracking markers raised from five to seven. A stop switch transistor, an earth bond lead and two grip rails added to the wiring and fasteners lot, and a cable clamp and supply cover added to the printed parts. Distance sensors kept but given a smaller job. Total unchanged at about \$1,390, confirmed share up to \$997.</td>
+</tr>
+<tr>
 <td>26 Nov 2026</td>
 <td>CAD model version 7 (team design review, iPad mini)</td>
-<td>Two RealSense D405 cameras replaced by two Arducam USB cameras. Actuonix marker actuator and its 6 V converter replaced by a micro servo. Touchscreen and phone mount replaced by a team-supplied iPad mini in a printed slot. Wrist band sensor dropped. Four distance sensors, a head sensor board, joint springs and a power relay added. Stop button changed to a normally-closed type. Total down from about $2,155 to about $1,390.</td>
+<td>Two RealSense D405 cameras replaced by two Arducam USB cameras. Actuonix marker actuator and its 6 V converter replaced by a micro servo. Touchscreen and phone mount replaced by a team-supplied iPad mini in a printed slot. Wrist band sensor dropped. Four distance sensors, a head sensor board, joint springs and a power relay added. Stop button changed to a normally-closed type. Total down from about \$2,155 to about \$1,390.</td>
 </tr>
 <tr>
 <td>24 Nov 2026</td>
 <td>CAD model version 6 (serial bus servos)</td>
-<td>Three SunFounder SF3218MG servos replaced by three Waveshare ST3215 bus servos. Adafruit 815 servo driver replaced by the Waveshare Bus Servo Adapter (A). The 6 V 15 A converter (Pololu 2882) replaced by a 12 V 15 A one (2885) for the servos, and a 6 V 2.7 A converter (3783) added for the marker actuator. Ultrasound image path removed from the check list after Butterfly confirmed its SDK streams imaging in real time. Total up about $25.</td>
+<td>Three SunFounder SF3218MG servos replaced by three Waveshare ST3215 bus servos. Adafruit 815 servo driver replaced by the Waveshare Bus Servo Adapter (A). The 6 V 15 A converter (Pololu 2882) replaced by a 12 V 15 A one (2885) for the servos, and a 6 V 2.7 A converter (3783) added for the marker actuator. Ultrasound image path removed from the check list after Butterfly confirmed its SDK streams imaging in real time. Total up about \$25.</td>
 </tr>
 <tr>
 <td>24 Nov 2026</td>
@@ -580,6 +628,7 @@
 <p>Added since: <a href="https://ca.robotshop.com/products/actuonix-l12-actuator-30mm-501-6v-rc-control" target="_blank" rel="noopener">RobotShop Canada, Actuonix L12</a> and <a href="https://www.pololu.com/product/2267" target="_blank" rel="noopener">Pololu 2267</a>, opened 23 and 24 Nov 2026.</p>
 <p>Added for CAD version 6, opened 24 Nov 2026: <a href="https://www.waveshare.com/st3215-servo.htm?sku=22414" target="_blank" rel="noopener">Waveshare ST3215</a>, <a href="https://www.waveshare.com/bus-servo-adapter-a.htm" target="_blank" rel="noopener">Waveshare Bus Servo Adapter (A)</a>, <a href="https://www.pololu.com/product/2885" target="_blank" rel="noopener">Pololu 2885</a> and <a href="https://www.pololu.com/product/3783" target="_blank" rel="noopener">Pololu 3783</a>.</p>
 <p>Added for CAD version 7, opened 26 Nov 2026: <a href="https://www.arducam.com/product/arducam-1080p-low-light-low-distortion-usb-camera-module-with-microphone/" target="_blank" rel="noopener">Arducam B0468</a>, <a href="https://www.adafruit.com/product/5396" target="_blank" rel="noopener">Adafruit 5396</a>, <a href="https://www.adafruit.com/products/1143" target="_blank" rel="noopener">Adafruit 1143</a>, <a href="https://www.digikey.ca/en/products/detail/excel-cell-electronic-co-ltd/ECS-22RE1RM1Q-010Q/25812945" target="_blank" rel="noopener">DigiKey Canada, Excel Cell emergency stop</a>, <a href="https://www.digikey.co.nz/en/products/detail/dfrobot/FIT0156/25558530" target="_blank" rel="noopener">DigiKey, DFRobot FIT0156</a> and the <a href="https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/hardware_layout.html" target="_blank" rel="noopener">NVIDIA Jetson Orin Nano hardware layout</a>.</p>
+<p>Added for CAD version 8, opened 2 Dec 2026: <a href="https://adafruit.com/product/4888" target="_blank" rel="noopener">Adafruit 4888</a>.</p>
 </article>
 </div>
 </main>

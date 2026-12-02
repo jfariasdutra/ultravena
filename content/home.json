@@ -1,7 +1,7 @@
 {
   "tagline": "Ultrasound-guided cannulation for dialysis",
   "lede": "UltraVena is a tabletop machine that scans a forearm with a motorised ultrasound probe, finds the fistula, and stamps an ink dot where the needle should go. Nothing pierces the skin.",
-  "stage": "Design stage. CAD version 7, reworked after the team's design review, is the current iteration and nothing has been built yet.",
+  "stage": "Design stage. CAD version 8, in which the probe measures the arm by touch, is the current iteration and nothing has been built yet.",
   "stats": [
     {
       "n": "6",
@@ -23,23 +23,23 @@
   "steps": [
     [
       "Arm in",
-      "The user rests a forearm on the padded rest, takes hold of the grip, and the lights come on."
+      "The user rests a forearm on the padded rest, slides the grip to fit and takes hold of it."
     ],
     [
       "Find the arm",
-      "Two webcams find printed markers on the arm and on the probe head."
+      "Two webcams find printed markers on the arm and on top of the probe head."
     ],
     [
       "Pick a start",
-      "The user taps a spot on the iPad."
+      "The user taps a spot on the iPad, and gel goes onto the probe face."
     ],
     [
-      "Touch down",
-      "Four distance sensors read the skin, the probe tilts square to it and lowers until it feels light contact."
+      "Touch map",
+      "The probe touches the skin very lightly every 20 mm to learn the arm's height and slope."
     ],
     [
       "Scan",
-      "The probe steps along the arm while a model outlines the vessel in each image."
+      "The probe steps along the arm, squaring itself from its own image, while a model outlines the vessel."
     ],
     [
       "Watch",
@@ -58,17 +58,17 @@
     [
       "Mechanical design",
       "progress",
-      "CAD version 7 is the current iteration, still open to changes"
+      "CAD version 8 is the current iteration, still open to changes"
     ],
     [
       "Parts list",
       "progress",
-      "Repriced for version 7 at about $1,390, part swaps still expected"
+      "Unchanged in cost for version 8 at about $1,390, part swaps still expected"
     ],
     [
       "Wiring plan",
       "progress",
-      "Rewritten for the iPad, the head sensor board and the relay stop, will change as parts are finalised"
+      "Updated for touch mapping, the larger head board and the Teensy stop switch, will change as parts are finalised"
     ],
     [
       "Vessel model",

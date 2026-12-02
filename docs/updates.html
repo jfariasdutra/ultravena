@@ -23,14 +23,24 @@
   </div>
 </header>
 <main id="main">
-<div class="doc">
-
+<div class="doc has-toc">
+<aside class="toc"><p class="toc-h">On this page</p><ol><li><a href="#2-dec-2026-version-8-the-probe-measures-the-arm-itself">2 Dec 2026 · Version 8, the probe measures the arm itself</a></li><li><a href="#26-nov-2026-design-version-7-after-the-team-review">26 Nov 2026 · Design version 7 after the team review</a></li><li><a href="#24-nov-2026-project-site-goes-up">24 Nov 2026 · Project site goes up</a></li></ol></aside>
 <article class="prose">
 <header class="doc-head">
 <h1>Updates</h1>
 <p class="lede">What changed and when, newest first.</p>
-<p class="meta">Updated 26 Nov 2026</p>
+<p class="meta">Updated 2 Dec 2026</p>
 </header>
+<h2 id="2-dec-2026-version-8-the-probe-measures-the-arm-itself">2 Dec 2026 · Version 8, the probe measures the arm itself</h2>
+<p>Version 8 changes how the machine learns the shape of the arm and fixes a list of details found in a last review before the build, with the estimated cost unchanged at about $1,390. Every page, the 3D model and the downloads now show version 8.</p>
+<ul>
+<li>The probe now touches the skin very lightly every 20 mm, and the heights of those touches give it the height and slope to hold along the arm. Tilt across the arm is corrected from the ultrasound image itself, by keeping the skin layer equally bright on both sides.</li>
+<li>Gel goes onto the probe face before the touches, so nobody handles the arm once it has been measured.</li>
+<li>The tracking markers on the probe head now face upward on two opposite corners, because the overhead webcam saw the old front marker almost edge-on.</li>
+<li>The distance sensors are drawn at their real size on shelves under the holder, and their job is now only to find the skin and the arm's edges.</li>
+<li>The head sensor board is a larger one with pins to spare, the hand grip slides to suit different arms, and the probe cable is clipped above the load cell so its drag is not mistaken for contact.</li>
+<li>On safety, the Teensy can now cut motor power by itself through a stop switch on the relay, the supply terminals are covered and the frame is earthed, and servo torque and motor current are turned down so nothing can push hard sideways on the arm.</li>
+</ul>
 <h2 id="26-nov-2026-design-version-7-after-the-team-review">26 Nov 2026 · Design version 7 after the team review</h2>
 <p>The design was reworked after the team's design review, and the estimated cost fell from about $2,155 to about $1,390. Every page, the 3D model and the downloads now show version 7.</p>
 <ul>

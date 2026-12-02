@@ -3,11 +3,11 @@ title: 3D Model
 nav: 3D Model
 order: 7
 summary: Turn the CAD model around in the browser, or download it.
-updated: 2026-11-26
+updated: 2026-12-02
 scripts: viewer
 ---
 
-This is the actual CAD model (version 7), not an illustration. Drag to turn it, scroll or pinch to zoom, and right-drag or two-finger drag to slide it sideways.
+This is the actual CAD model (version 8), not an illustration. Drag to turn it, scroll or pinch to zoom, and right-drag or two-finger drag to slide it sideways.
 
 <div class="viewer" id="viewer" data-base="assets/models/">
   <div class="viewer-bar">
@@ -26,7 +26,7 @@ This is the actual CAD model (version 7), not an illustration. Drag to turn it, 
 
 ![The whole rig seen from the front left, with the iPad in its slot and the stop button on the slanted panel](assets/img/cad-iso.png){.render}
 
-![The probe head, with the tracking marker on its front, the distance sensors around the probe face, and the marker pen with its lift servo](assets/img/cad-head.png){.render}
+![The probe head, with a tracking marker facing up on its corner, the distance sensors on shelves under the holder, and the marker pen with its lift servo](assets/img/cad-head.png){.render}
 
 ![The electronics on the outside of the back wall](assets/img/cad-electronics.png){.render}
 
@@ -36,10 +36,10 @@ STEP files open in Onshape, Fusion, SolidWorks and FreeCAD. Each version's downl
 
 | Download | What is inside | Size |
 | --- | --- | --- |
-| [Butterfly iQ3 version](assets/files/ultravena-cad-v7-butterfly.zip) | STEP files, with and without wiring | 9 MB |
-| [GE Vscan Extend version](assets/files/ultravena-cad-v7-vscan.zip) | STEP files, with and without wiring | 9 MB |
-| [Printable parts and source](assets/files/ultravena-cad-v7-parts.zip) | STL files for both versions and the CadQuery scripts that build the model | 0.5 MB |
+| [Butterfly iQ3 version](assets/files/ultravena-cad-v8-butterfly.zip) | STEP files, with and without wiring | 9 MB |
+| [GE Vscan Extend version](assets/files/ultravena-cad-v8-vscan.zip) | STEP files, with and without wiring | 9 MB |
+| [Printable parts and source](assets/files/ultravena-cad-v8-parts.zip) | STL files for both versions and the CadQuery scripts that build the model | 0.5 MB |
 
 ## How the model is made
 
-The model is written as a Python script using CadQuery, so every dimension is a named number that can be changed and rebuilt. Two automatic checks run on every version. The first looks for any two parts that overlap. The second moves the machine through 579 poses across the full travel of all six axes and looks for collisions at each one. Version 7 passes both for the Butterfly and Vscan versions.
+The model is written as a Python script using CadQuery, so every dimension is a named number that can be changed and rebuilt. Two automatic checks run on every version. The first looks for any two parts that overlap. The second moves the machine through 579 poses across the full travel of all six axes and looks for collisions at each one. Version 8 passes both for the Butterfly and Vscan versions.
